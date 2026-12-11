@@ -54,7 +54,7 @@
     bar.style.width = ((r.safety - 1) / 4 * 100).toFixed(1) + '%';
     bar.style.backgroundColor = safetyColour(r.safety);
     $('m-kerb').textContent = r.kerb.toFixed(2) + ' m';
-    $('m-speed').textContent = r.speed.toFixed(2) + ' m/s (' + (r.speed * 3.6).toFixed(1) + ' km/h)';
+    $('m-speed').textContent = r.speed.toFixed(2) + ' m/s';
 
     if (readout) {
       readout.textContent = '';
@@ -95,7 +95,7 @@
   }
 
   if (!playing) { video.removeAttribute('autoplay'); video.pause(); }
-  current = 7; // the clip named in the HTML
+  current = 5; // the clip named in the HTML
   update();
   setPlaying(playing);
 })();
