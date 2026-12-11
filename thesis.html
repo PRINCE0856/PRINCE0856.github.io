@@ -63,14 +63,14 @@
 
       <figure class="scene">
         <div class="sim-player">
-          <video id="sim-video" src="media/sim-T7.mp4" poster="media/sim-T7.jpg" width="1436" height="524" muted loop playsinline autoplay preload="auto" aria-label="Recording from the Unity bicycle simulator for the selected treatment"></video>
+          <video id="sim-video" src="media/sim-T5.mp4" poster="media/sim-T5.jpg" width="1436" height="524" muted loop playsinline autoplay preload="auto" aria-label="Recording from the Unity bicycle simulator for the selected treatment"></video>
           <button class="scene-play" type="button" aria-pressed="false">Pause</button>
           <aside class="sim-hud" aria-live="polite">
-            <button class="hud-head" type="button" aria-expanded="true" aria-controls="hud-body"><span>Treatment means, <span id="hud-t">T7</span></span></button>
+            <button class="hud-head" type="button" aria-expanded="true" aria-controls="hud-body"><span>Treatment means, <span id="hud-t">T5</span></span></button>
             <dl id="hud-body">
-              <div class="hud-safety"><dt>Perceived safety</dt><dd><span id="m-safety">4.36</span> / 5</dd><span class="meter" aria-hidden="true"><span id="m-safety-bar"></span></span></div>
-              <div><dt>Kerb distance</dt><dd id="m-kerb">0.73 m</dd></div>
-              <div><dt>Cyclist speed</dt><dd id="m-speed">5.23 m/s (18.8 km/h)</dd></div>
+              <div class="hud-safety"><dt>Perceived safety</dt><dd><span id="m-safety">4.80</span> / 5</dd><span class="meter" aria-hidden="true"><span id="m-safety-bar"></span></span></div>
+              <div><dt>Kerb distance</dt><dd id="m-kerb">0.71 m</dd></div>
+              <div><dt>Cyclist speed</dt><dd id="m-speed">5.28 m/s</dd></div>
             </dl>
           </aside>
         </div>
@@ -80,14 +80,14 @@
             <legend>Road layout</legend>
             <div class="toggle-options">
               <input type="radio" name="lane" id="lane-0" value="0"><label for="lane-0">No lane</label>
-              <input type="radio" name="lane" id="lane-1" value="1" checked><label for="lane-1">2 m bicycle lane</label>
+              <input type="radio" name="lane" id="lane-1" value="1" checked><label for="lane-1">Bicycle lane</label>
             </div>
           </fieldset>
           <fieldset class="toggle">
             <legend>Traffic volume</legend>
             <div class="toggle-options">
-              <input type="radio" name="volume" id="volume-0" value="0"><label for="volume-0">2,000 veh/h</label>
-              <input type="radio" name="volume" id="volume-1" value="1" checked><label for="volume-1">4,000 veh/h</label>
+              <input type="radio" name="volume" id="volume-0" value="0" checked><label for="volume-0">2,000 veh/h</label>
+              <input type="radio" name="volume" id="volume-1" value="1"><label for="volume-1">4,000 veh/h</label>
             </div>
           </fieldset>
           <fieldset class="toggle">
@@ -99,7 +99,7 @@
           </fieldset>
         </div>
 
-        <p class="scene-readout" aria-live="polite"><strong>T7:</strong> Bicycle lane, 4,000 veh/h, 40 km/h</p>
+        <p class="scene-readout" aria-live="polite"><strong>T5:</strong> Bicycle lane, 2,000 veh/h, 40 km/h</p>
         <figcaption>Unity VR simulator recordings. Results are treatment means; perceived safety is rated 1 (very unsafe) to 5 (very safe).</figcaption>
       </figure>
 
