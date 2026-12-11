@@ -148,6 +148,7 @@ ul, ol { margin: 8px 0 16px 22px; padding: 0; }
 li { margin: 4px 0; }
 .clearfix::after { content: ''; display: table; clear: both; }
 .lead { font-size: 18px; }
+.link-row { display: flex; flex-wrap: wrap; gap: 6px 22px; font-weight: 700; }
 strong { font-weight: 700; }
 
 .meta-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 22px; align-items: start; margin: 0 0 18px; }
