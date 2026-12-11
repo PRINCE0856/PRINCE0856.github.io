@@ -62,16 +62,17 @@
       </div>
 
       <figure class="scene">
-        <div class="sim-frame">
-          <div class="sim-panel sim-lab">
-            <svg id="sim-rider" viewBox="0 0 400 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A participant pedals a stationary bicycle simulator in the lab while wearing a VR headset."></svg>
-            <span class="sim-label">In the lab</span>
-          </div>
-          <div class="sim-panel sim-view">
-            <canvas id="sim-view" role="img" aria-label="First-person view of the virtual four-lane Indian road, with a bicycle lane, mixed traffic and roadside buildings."></canvas>
-            <span class="sim-label">In the VR headset</span>
-            <button class="scene-play" type="button" aria-pressed="false">Pause</button>
-          </div>
+        <div class="sim-player">
+          <video id="sim-video" src="media/sim-T7.mp4" poster="media/sim-T7.jpg" width="1436" height="524" muted loop playsinline autoplay preload="auto" aria-label="Recording from the Unity bicycle simulator for the selected treatment"></video>
+          <button class="scene-play" type="button" aria-pressed="false">Pause</button>
+          <aside class="sim-hud" aria-live="polite">
+            <button class="hud-head" type="button" aria-expanded="true" aria-controls="hud-body"><span>Treatment means, <span id="hud-t">T7</span></span></button>
+            <dl id="hud-body">
+              <div class="hud-safety"><dt>Perceived safety</dt><dd><span id="m-safety">4.36</span> / 5</dd><span class="meter" aria-hidden="true"><span id="m-safety-bar"></span></span></div>
+              <div><dt>Kerb distance</dt><dd id="m-kerb">0.73 m</dd></div>
+              <div><dt>Cyclist speed</dt><dd id="m-speed">5.23 m/s (18.8 km/h)</dd></div>
+            </dl>
+          </aside>
         </div>
 
         <div class="scene-controls">
@@ -79,7 +80,7 @@
             <legend>Road layout</legend>
             <div class="toggle-options">
               <input type="radio" name="lane" id="lane-0" value="0"><label for="lane-0">No lane</label>
-              <input type="radio" name="lane" id="lane-1" value="1" checked><label for="lane-1">Bicycle lane</label>
+              <input type="radio" name="lane" id="lane-1" value="1" checked><label for="lane-1">2 m bicycle lane</label>
             </div>
           </fieldset>
           <fieldset class="toggle">
@@ -98,13 +99,23 @@
           </fieldset>
         </div>
 
-        <p class="scene-readout" aria-live="polite"><strong>Treatment T7 of 8:</strong> bicycle lane, high volume (4,000 vehicles per hour), low speed (40 km/h)</p>
-        <figcaption>Illustration of the experiment: the participant pedals a stationary bicycle in the lab and rides the virtual road through a VR headset. Use the buttons to switch between treatments. Traffic spacing is simplified.</figcaption>
-        <noscript><p>Turn on JavaScript to see the animation.</p></noscript>
+        <p class="scene-readout" aria-live="polite"><strong>T7:</strong> Bicycle lane, 4,000 veh/h, 40 km/h</p>
+        <figcaption>Unity VR simulator recordings. Results are treatment means; perceived safety is rated 1 (very unsafe) to 5 (very safe).</figcaption>
       </figure>
 
       <h2>Research question</h2>
-      <p>How do a bicycle lane, traffic volume and traffic speed affect cyclists’ perceived safety on Indian urban roads, and does perceived safety shape how they ride?</p>
+      <p>How do bicycle-lane provision, traffic volume and traffic speed affect cyclists’ perceived safety in Indian urban mixed traffic, and does perceived safety mediate their effect on riding behaviour (cyclist speed and kerb distance)?</p>
+
+      <h2>My role</h2>
+      <ul>
+        <li><strong>Survey instruments:</strong> Designed the pre-experiment, treatment-level perceived safety (five-point Likert) and post-experiment SSQ questionnaires.</li>
+        <li><strong>Experimental design:</strong> Set up a 2×2×2 split-plot RCBD, with infrastructure type as the whole-plot factor and traffic volume and traffic speed as the subplot factors.</li>
+        <li><strong>Pilot testing:</strong> Ran pilot trials on the Unity-based VR bicycle simulator.</li>
+        <li><strong>Data collection:</strong> Collected and validated ordinal perceived safety ratings from 58 participants (464 observations).</li>
+        <li><strong>Data processing:</strong> Cleaned the simulator trajectory data and derived cyclist speed and kerb distance.</li>
+        <li><strong>Modelling:</strong> Derived the joint likelihood for path-based SEMs with participant- and lane-level random effects and interaction terms, and estimated them by maximum likelihood estimation in R.</li>
+        <li><strong>Post-estimation:</strong> Chose the preferred causal pathway using statistical criteria and identified the significant paths. Then estimated indirect effects and aggregate-level elasticities, and drew policy recommendations.</li>
+      </ul>
 
       <h2>Experiment</h2>
       <table class="info-table">
@@ -112,25 +123,9 @@
         <tr><th>Road</th><td>Four-lane, two-way urban road with mixed traffic</td></tr>
         <tr><th>Factors</th><td>Bicycle lane (no / yes), traffic volume (2,000 / 4,000 veh/h), traffic speed (40 / 80 km/h)</td></tr>
         <tr><th>Design</th><td>2 × 2 × 2 = 8 treatments, split-plot RCBD</td></tr>
-        <tr><th>Participants</th><td>50 cyclists, 400 observations</td></tr>
+        <tr><th>Participants</th><td>58 cyclists, 464 observations</td></tr>
         <tr><th>Outcomes</th><td>Perceived safety (1–5), cyclist speed, kerb distance</td></tr>
       </table>
-
-      <h2>My role</h2>
-      <ul>
-        <li>Designed the experiment and ran pilot tests.</li>
-        <li>Built the questionnaires: safety rating, rider background and simulator sickness.</li>
-        <li>Collected and validated safety ratings from all participants.</li>
-        <li>Cleaned simulator trajectory data and derived speed and kerb-distance measures.</li>
-        <li>Built and estimated the statistical models.</li>
-      </ul>
-
-      <h2>Modelling</h2>
-      <ul>
-        <li><strong>Ordered logit and ordered probit models</strong> for perceived safety, with participant random effects</li>
-        <li><strong>Path-based structural equation model (SEM)</strong> with participant and lane random effects, linking road design, perceived safety, cyclist speed and kerb distance</li>
-        <li><strong>Elasticities and indirect effects</strong> to express the results in practical terms</li>
-      </ul>
 
       <h2>Software used</h2>
       <table class="info-table">
