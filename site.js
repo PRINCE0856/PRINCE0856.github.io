@@ -19,45 +19,40 @@
   });
 })();
 
-// Projects page: click a category sign to open its projects.
-// Links such as projects.html#transportation or projects.html#machine-learning open a category directly.
+// Projects page: two tabs, Transportation and Machine learning.
+// Links such as projects.html#machine-learning open a tab directly.
 (function () {
-  const picker = document.querySelector('[data-project-picker]');
-  if (!picker) return;
-  const signs = picker.querySelectorAll('[data-target]');
+  const tablist = document.querySelector('[data-project-picker]');
+  if (!tablist) return;
+  const tabs = Array.from(tablist.querySelectorAll('[data-target]'));
   const panels = document.querySelectorAll('.project-panel');
-  const hint = document.querySelector('.projects-hint');
-  const ids = Array.from(signs).map(function (s) { return s.dataset.target; });
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ids = tabs.map(function (t) { return t.dataset.target; });
 
-  function show(id, scroll) {
-    signs.forEach(function (s) {
-      const on = s.dataset.target === id;
-      s.classList.toggle('is-active', on);
-      s.setAttribute('aria-expanded', String(on));
+  function show(id) {
+    tabs.forEach(function (t) {
+      const on = t.dataset.target === id;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
     });
     panels.forEach(function (p) { p.classList.toggle('is-open', p.id === id); });
-    picker.classList.toggle('has-choice', Boolean(id));
-    if (hint) hint.hidden = Boolean(id);
-    if (id && scroll) {
-      const panel = document.getElementById(id);
-      if (panel.getBoundingClientRect().top > window.innerHeight * 0.55) {
-        panel.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-      }
-    }
   }
 
-  signs.forEach(function (s) {
-    s.addEventListener('click', function () {
-      const id = s.dataset.target;
-      try { history.replaceState(null, '', '#' + id); } catch (e) { /* ignore */ }
-      show(id, true);
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      try { history.replaceState(null, '', '#' + t.dataset.target); } catch (e) { /* ignore */ }
+      show(t.dataset.target);
+    });
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus(); next.click();
     });
   });
 
   function fromHash() {
     const id = location.hash.slice(1);
-    show(ids.indexOf(id) >= 0 ? id : null, false);
+    show(ids.indexOf(id) >= 0 ? id : ids[0]);
   }
   window.addEventListener('hashchange', fromHash);
   fromHash();

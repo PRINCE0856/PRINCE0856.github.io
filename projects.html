@@ -51,38 +51,18 @@
   <main class="page-shell">
     <article class="content">
 
-      <h1>Projects</h1>
-      <p class="intro">My project work falls into two fields. Choose one to see the projects, what I did in each, and the tools I used.</p>
-
-      <div class="sign-picker" data-project-picker>
-        <button class="sign" type="button" data-target="transportation" aria-controls="transportation" aria-expanded="false">
-          <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 5 7 43M30 5l11 38"/>
-            <path d="M24 8v5M24 19v6M24 31v9"/>
-          </svg>
-          <span class="sign-title">Transportation</span>
-          <span class="sign-count">5 projects</span>
-          <span class="sign-text">Surveys, field audits, traffic data, choice models and last-mile access in Indian cities.</span>
-        </button>
-
-        <button class="sign ml" type="button" data-target="machine-learning" aria-controls="machine-learning" aria-expanded="false">
-          <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
-            <path d="M12.5 15.5 20.5 10M12.5 16l8 6.5M12 17l9.5 19M12 31.5 21 12M12.5 32.5l8-7M12.5 33.5l8 4.5M27.5 11l8.5 11M28 24h7M27.5 37.5l8.5-11.5"/>
-            <circle cx="9" cy="15" r="4"/><circle cx="9" cy="33" r="4"/>
-            <circle cx="24" cy="9" r="4"/><circle cx="24" cy="24" r="4"/><circle cx="24" cy="39" r="4"/>
-            <circle cx="39" cy="24" r="4"/>
-          </svg>
-          <span class="sign-title">Machine learning</span>
-          <span class="sign-count">4 projects</span>
-          <span class="sign-text">Classification, fault diagnosis, anomaly detection and customer analytics in Python.</span>
-        </button>
+      <div class="page-head">
+        <h1>Projects</h1>
+        <a class="button-link" href="Prince_Patel_Project_Portfolio.pdf" target="_blank" rel="noopener">Project Portfolio</a>
       </div>
-      <p class="projects-hint">Select a sign above to open its projects.</p>
+
+      <div class="project-tabs" role="tablist" aria-label="Project fields" data-project-picker>
+        <button class="project-tab" type="button" role="tab" id="tab-transportation" data-target="transportation" aria-controls="transportation" aria-selected="false">Transportation <span class="count">5</span></button>
+        <button class="project-tab" type="button" role="tab" id="tab-machine-learning" data-target="machine-learning" aria-controls="machine-learning" aria-selected="false">Machine learning <span class="count">4</span></button>
+      </div>
 
       <!-- ===================== Transportation ===================== -->
-      <section class="project-panel" id="transportation" aria-labelledby="transportation-title">
-        <h2 id="transportation-title">Transportation projects</h2>
-        <p class="panel-note">My M.Tech thesis on cyclists’ perceived safety has its own page: <a href="thesis.html">see the thesis</a>.</p>
+      <section class="project-panel" id="transportation" role="tabpanel" aria-labelledby="tab-transportation">
 
         <article class="project">
           <h3>Last-mile data analysis and visualisation</h3>
@@ -191,8 +171,7 @@
       </section>
 
       <!-- ===================== Machine learning ===================== -->
-      <section class="project-panel panel-ml" id="machine-learning" aria-labelledby="ml-title">
-        <h2 id="ml-title">Machine learning projects</h2>
+      <section class="project-panel panel-ml" id="machine-learning" role="tabpanel" aria-labelledby="tab-machine-learning">
 
         <article class="project">
           <h3>Smart scientific contributor verification</h3>
@@ -277,7 +256,6 @@
         </article>
       </section>
 
-      <p style="margin-top:34px"><a class="button-link" href="Prince_Patel_Project_Portfolio.pdf" target="_blank" rel="noopener">Open the full project portfolio (PDF)</a></p>
 
       <footer class="footer">Last updated on December 11, 2026 (IST). Academic website of Prince Patel.</footer>
     </article>
