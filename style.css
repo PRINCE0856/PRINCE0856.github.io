@@ -98,6 +98,16 @@ a:hover { color: var(--link-dark); text-decoration-color: currentColor; }
 }
 .mobile-menu-button:hover { background: rgba(255,255,255,.08); }
 
+/* Larger screens: the menu button collapses and expands the sidebar */
+@media (min-width: 821px) {
+  .mobile-menu-button { display: block; order: -1; margin: 0 10px 0 -8px; }
+  .nav-ready .sidebar { transition: transform .25s ease, visibility 0s linear 0s; }
+  .nav-ready .page-shell { transition: margin-left .25s ease; }
+  .nav-collapsed .sidebar { transform: translateX(-100%); visibility: hidden; }
+  .nav-ready.nav-collapsed .sidebar { transition: transform .25s ease, visibility 0s linear .25s; }
+  .nav-collapsed .page-shell { margin-left: 0; }
+}
+
 /* ---------- Sidebar ---------- */
 .sidebar {
   position: fixed;
